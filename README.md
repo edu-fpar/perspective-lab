@@ -3,6 +3,7 @@
 *[English version](README.en.md)* · *[Versión en español](README.es.md)*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24508193.svg)](https://doi.org/10.5281/zenodo.24508193)
+Code source : [github.com/edu-fpar/perspective-grid](https://github.com/edu-fpar/perspective-grid)
 
 Outil pédagogique qui montre **comment plusieurs points de vue hiérarchisent différemment un même ensemble
 d’éléments** : courants, théories, acteurs, époques, cultures… Chaque point de vue est une colonne ; ses
@@ -37,7 +38,12 @@ Le fichier [`llms.txt`](llms.txt) à la racine indique ces pages aux IA.
 [courants pédagogiques](https://edu-fpar.github.io/perspective-grid/?ex=courants-pedagogiques) ·
 [éthiques et IA](https://edu-fpar.github.io/perspective-grid/?ex=ethiques-ia) ·
 [voyage de fin d’année](https://edu-fpar.github.io/perspective-grid/?ex=voyage-fin-d-annee) (le plus simple pour découvrir l’outil) ·
+[lire un texte littéraire](https://edu-fpar.github.io/perspective-grid/?ex=lire-un-texte) ·
+[à quoi sert l’école ?](https://edu-fpar.github.io/perspective-grid/?ex=que-fait-l-ecole) ·
+[qu’est-ce qui rend une action juste ?](https://edu-fpar.github.io/perspective-grid/?ex=qu-est-ce-qui-rend-une-action-juste) ·
 [éthiques et IA, à partir de zéro, élément par élément](https://edu-fpar.github.io/perspective-grid/?ex=ethiques-ia&stage=zero&spot=1&order=element).
+Les six exemples existent en français, en anglais et en espagnol : le menu **Exemples** montre d’abord ceux
+de la langue de l’interface, les autres sous « Dans d’autres langues ».
 
 **En local, avec Firefox** : ouvrez les outils de développement et ajoutez le dossier du projet : Firefox
 sert alors les fichiers comme un serveur web. Rien à installer.
@@ -86,7 +92,7 @@ Télécommande de présentation : **Page suivante / Page précédente** (ou N / 
 | `?src=https://…/grille.md` | Charge un fichier en ligne (même site, ou site autorisant CORS : GitHub « Raw »…). |
 | `?lang=fr` / `?lang=en` / `?lang=es` | Langue de l’interface (prioritaire sur le choix enregistré et la langue du navigateur). |
 | `#z=…` | Grille complète compressée dans le lien (généré par l’application). |
-| `?ex=courants-pedagogiques` / `?ex=ethiques-ia` / `?ex=voyage-fin-d-annee` | Ouvre un exemple. |
+| `?ex=courants-pedagogiques` / `?ex=ethiques-ia` / `?ex=voyage-fin-d-annee`… | Ouvre un exemple (nom du fichier de `examples/`, sans `.md`). |
 | `&cols=id1,id2` | Présélectionne des colonnes pour la comparaison. |
 | `&compact=1` | Ouvre directement la vue comparaison compacte. |
 | `&spot=1` | Ouvre en mode « À la une ». |

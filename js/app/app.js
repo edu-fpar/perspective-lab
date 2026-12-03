@@ -177,11 +177,25 @@
 
   /* -------------------------------------------------------------- examples */
 
+  /** First example in the interface language (else the first one). */
+  function firstSample() {
+    var all = PG.samples || [], l = PG.i18n.lang();
+    var s = all.filter(function (x) { return x.lang === l; })[0] || all[0];
+    return s ? s.markdown : '';
+  }
+
   function renderExamples() {
     var menu = $('examples-menu');
-    menu.innerHTML = (PG.samples || []).map(function (s) {
-      return '<li><button class="dropdown-item" type="button" data-example="' + esc(s.id) + '"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>' + esc(s.title) + '</button></li>';
-    }).join('') + '<li><hr class="dropdown-divider"></li><li><button class="dropdown-item" type="button" id="act-new"><i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i>' + esc(T('a.new')) + '</button></li>';
+    var l = PG.i18n.lang(), all = PG.samples || [];
+    var mine = all.filter(function (s) { return s.lang === l; }), others = all.filter(function (s) { return s.lang !== l; });
+    function item(s, tag) {
+      return '<li><button class="dropdown-item" type="button" data-example="' + esc(s.id) + '"' + (tag ? ' lang="' + esc(s.lang) + '"' : '') + '><i class="bi bi-journal-text me-2" aria-hidden="true"></i>' + esc(s.title) +
+        (tag ? ' <span class="badge text-bg-light border ms-1">' + esc(String(s.lang || '').toUpperCase()) + '</span>' : '') + '</button></li>';
+    }
+    menu.innerHTML = mine.map(function (s) { return item(s, false); }).join('') +
+      (others.length ? (mine.length ? '<li><hr class="dropdown-divider"></li>' : '') + '<li><button class="dropdown-item small text-body-secondary" type="button" id="act-other-langs" aria-expanded="false"><i class="bi bi-translate me-2" aria-hidden="true"></i>' + esc(T('a.otherLangs')) + ' <i class="bi bi-chevron-down" aria-hidden="true"></i></button></li>' +
+        others.map(function (s) { return item(s, true).replace('<li>', '<li class="pg-other-lang d-none">'); }).join('') : '') +
+      '<li><hr class="dropdown-divider"></li><li><button class="dropdown-item" type="button" id="act-new"><i class="bi bi-file-earmark-plus me-2" aria-hidden="true"></i>' + esc(T('a.new')) + '</button></li>';
     menu.querySelectorAll('[data-example]').forEach(function (b) {
       b.addEventListener('click', function () {
         var s = PG.samples.filter(function (x) { return x.id === b.getAttribute('data-example'); })[0];
@@ -191,6 +205,13 @@
         load(s.markdown);
         ui.toast('<i class="bi bi-journal-text" aria-hidden="true"></i> ' + esc(T('a.exampleLoaded', { title: s.title })), 'primary');
       });
+    });
+    var ol = $('act-other-langs');
+    if (ol) ol.addEventListener('click', function (e) {
+      e.stopPropagation();   // keep the menu open
+      var open = ol.getAttribute('aria-expanded') !== 'true';
+      ol.setAttribute('aria-expanded', open);
+      menu.querySelectorAll('.pg-other-lang').forEach(function (li) { li.classList.toggle('d-none', !open); });
     });
     $('act-new').addEventListener('click', function () {
       ui.confirm(T('a.confirmNew'), { ok: T('a.new') }).then(function (ok) {
@@ -379,7 +400,7 @@
         load(res.md, { cols: res.view.cols, compact: res.view.compact, url: res.url });
         if (res.label) ui.toast('<i class="bi bi-link-45deg" aria-hidden="true"></i> ' + esc(T('a.linkLoaded', { title: state.doc.meta.title })), 'primary');
       } else {
-        load(draft || (PG.samples && PG.samples[0] ? PG.samples[0].markdown : newDoc()), res && res.view ? { cols: res.view.cols, compact: res.view.compact, persist: !!draft } : { persist: !!draft });
+        load(draft || (firstSample() || newDoc()), res && res.view ? { cols: res.view.cols, compact: res.view.compact, persist: !!draft } : { persist: !!draft });
         if (!draft) PG.store.set('draft', state.md);
         savedStatus('saved');
       }
@@ -387,7 +408,7 @@
       PG.stage.fromParams(query);
       updateToolbar();
     }).catch(function (err) {
-      load(draft || PG.samples[0].markdown);
+      load(draft || firstSample() || newDoc());
       undoStack = [];
       ui.modal('<div class="modal-content"><div class="modal-header"><h2 class="modal-title h5 text-danger-emphasis"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ' + esc(T('i.errTitle')) + '</h2>' +
         '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="' + esc(T('c.close')) + '"></button></div><div class="modal-body"><p>' + esc(err.message) + '</p>' +

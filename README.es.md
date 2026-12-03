@@ -43,12 +43,15 @@ aplicación (*Archivo › Pegar Markdown…*, o Ctrl+V en la página). Las instr
 
 ## Empezar
 
-**En línea**: abre el enlace de arriba. Ejemplos listos para usar (en francés):
-[corrientes pedagógicas](https://edu-fpar.github.io/perspective-grid/?ex=courants-pedagogiques) ·
-[ética e IA](https://edu-fpar.github.io/perspective-grid/?ex=ethiques-ia) ·
-[viaje de fin de curso](https://edu-fpar.github.io/perspective-grid/?ex=voyage-fin-d-annee) (el más sencillo para descubrir la herramienta).
-El viaje de fin de curso también está [en español](https://edu-fpar.github.io/perspective-grid/?src=https://edu-fpar.github.io/perspective-grid/visuels/es/viaje-fin-de-curso.md)
-([archivo](visuels/es/viaje-fin-de-curso.md)).
+**En línea**: abre el enlace de arriba. Ejemplos listos para usar:
+[corrientes pedagógicas](https://edu-fpar.github.io/perspective-grid/?ex=corrientes-pedagogicas&lang=es) ·
+[éticas e IA](https://edu-fpar.github.io/perspective-grid/?ex=eticas-ia&lang=es) ·
+[viaje de fin de curso](https://edu-fpar.github.io/perspective-grid/?ex=viaje-fin-de-curso&lang=es) (el más sencillo para descubrir la herramienta) ·
+[leer un texto literario](https://edu-fpar.github.io/perspective-grid/?ex=leer-un-texto&lang=es) ·
+[¿para qué sirve la escuela?](https://edu-fpar.github.io/perspective-grid/?ex=que-hace-la-escuela&lang=es) ·
+[¿qué hace que una acción sea correcta?](https://edu-fpar.github.io/perspective-grid/?ex=que-hace-correcta-una-accion&lang=es).
+Los seis ejemplos existen en español, francés e inglés: el menú **Ejemplos** muestra primero los del idioma
+de la interfaz y los demás en «En otros idiomas».
 
 **En local, con Firefox**: abre las herramientas de desarrollo y añade la carpeta del proyecto: Firefox
 sirve entonces los archivos como un servidor web. No hay nada que instalar.
@@ -103,7 +106,7 @@ insignias) y controla la proyección. Estos modos nunca modifican el archivo.
 | `?src=https://…/cuadricula.md` | Carga un archivo en línea (mismo sitio, o sitio que permita CORS: GitHub «Raw»…). |
 | `?lang=es` / `?lang=en` / `?lang=fr` | Idioma de la interfaz (prioritario sobre la elección guardada y el idioma del navegador). |
 | `#z=…` | Cuadrícula completa comprimida en el enlace (generado por la aplicación). |
-| `?ex=courants-pedagogiques` / `?ex=ethiques-ia` / `?ex=voyage-fin-d-annee` | Abre un ejemplo. |
+| `?ex=corrientes-pedagogicas` / `?ex=eticas-ia` / `?ex=viaje-fin-de-curso`… | Abre un ejemplo (nombre del archivo en `examples/`, sin `.md`). |
 | `&cols=id1,id2` | Preselecciona columnas para la comparación. |
 | `&compact=1` | Abre directamente la vista de comparación compacta. |
 | `&spot=1` | Abre en modo «Destacado». |
