@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24508193.svg)](https://doi.org/10.5281/zenodo.24508193)
 Código fuente: [github.com/edu-fpar/perspective-grid](https://github.com/edu-fpar/perspective-grid)
 
-![Cuatro amigos comparados: Japón es 2.º para Léa, 4.º para Karim, 1.º para Tom y no aparece para Sofia](visuels/es/captures/comparison-absence-es.png)
+![Cinco corrientes pedagógicas comparadas: «El lugar del docente» está en el puesto 2 para el conductismo, 3 para el cognitivismo y el socioconstructivismo, 5 para el constructivismo y el conectivismo; líneas de puntos unen las tarjetas](visuels/es/captures/comparison-es.png)
 
 Herramienta didáctica que muestra **cómo varios puntos de vista jerarquizan de forma distinta un mismo
 conjunto de elementos**: corrientes, teorías, actores, épocas, culturas… Cada punto de vista es una

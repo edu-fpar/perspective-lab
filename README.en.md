@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24508193.svg)](https://doi.org/10.5281/zenodo.24508193)
 Source code: [github.com/edu-fpar/perspective-grid](https://github.com/edu-fpar/perspective-grid)
 
-![Four friends compared: Japan is 2nd for Léa, 4th for Karim, 1st for Tom and absent for Sofia](visuels/en/captures/comparison-absence-en.png)
+![Five pedagogical approaches compared: “The teacher’s role” is rank 2 for behaviourism, 3 for cognitivism and social constructivism, 5 for constructivism and connectivism; dotted lines link the cards](visuels/en/captures/comparison-en.png)
 
 A teaching tool that shows **how several points of view rank the same set of items differently**:
 schools of thought, theories, actors, periods, cultures… Each point of view is a column; its items are

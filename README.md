@@ -15,6 +15,8 @@ Application web statique, 100 % côté navigateur, sans étape de build : même 
 
 **▶ Essayer :** https://edu-fpar.github.io/perspective-grid/ &nbsp;·&nbsp; [Documentation](https://edu-fpar.github.io/perspective-grid/docs/?lang=fr) ([English](https://edu-fpar.github.io/perspective-grid/docs/?lang=en)) &nbsp;·&nbsp; [Page pour les IA](docs/skill.md) &nbsp;·&nbsp; [Format de fichier](docs/FORMAT.md)
 
+![Cinq courants pédagogiques comparés : « La place de l’enseignant » est au rang 2 pour le béhaviorisme, 3 pour le cognitivisme et le socioconstructivisme, 5 pour le constructivisme et le connectivisme ; des pointillés relient les cartes](visuels/fr/captures/comparison-fr.png)
+
 ![Trois courants comparés : « La place de l’enseignant » est au rang 2, 3 et 5 selon le courant ; les autres éléments restent estompés (dévoilement progressif)](docs/images/comparaison-devoilement-fr.png)
 
 ## Créer une grille avec une IA
