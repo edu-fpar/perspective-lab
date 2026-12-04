@@ -22,6 +22,8 @@
     if (q && dict[q]) return q;
     var saved = PG.store.get('lang', null);
     if (saved && dict[saved]) return saved;
+    var emb = window.PG_EMBED && window.PG_EMBED.lang;   // SCORM package
+    if (emb && dict[emb]) return emb;
     var nav = (navigator.language || 'fr').slice(0, 2).toLowerCase();
     return dict[nav] ? nav : 'fr';
   }
@@ -567,4 +569,42 @@
     'st.offNote': 'No hay ningún modo de presentación activo en la ventana principal (menú Presentar).',
     's.withStage': 'Abrir el enlace en el modo de presentación actual', 's.noStage': 'Ningún modo de presentación activo'
   }, 'Español');
+
+  /* ============================================================ SCORM export */
+  PG.i18n.add('fr', {
+    'a.scorm': 'Exporter en SCORM (Moodle, LMS)…',
+    'sc.title': 'Exporter en paquet SCORM', 'sc.intro': 'Un fichier .zip à déposer dans Moodle (activité « Paquetage SCORM ») ou dans une autre plateforme d’apprentissage. Il contient l’outil et cette grille : les étudiants l’ouvrent dans la plateforme, sans connexion à ce site.',
+    'sc.stats': '{p} points de vue, {c} cases', 'sc.current': 'La grille telle qu’elle est affichée maintenant, avec vos modifications et ce que vous avez collé ou importé.',
+    'sc.name': 'Titre de l’activité', 'sc.version': 'Version', 'sc.v12': 'SCORM 1.2 (recommandé, Moodle)', 'sc.v2004': 'SCORM 2004 4ᵉ édition',
+    'sc.completion': 'Activité terminée quand l’étudiant…', 'sc.doneCompare': '…a comparé deux points de vue', 'sc.doneOpen': '…a ouvert la grille',
+    'sc.withSel': 'Ouvrir avec les {n} colonnes sélectionnées', 'sc.noSel': 'Aucune colonne sélectionnée : la grille s’ouvrira sans comparaison',
+    'sc.withStage': 'Ouvrir dans le mode de présentation actuel', 'sc.noStage': 'Aucun mode de présentation actif',
+    'sc.learner': 'Les étudiants peuvent annoter et réorganiser la grille ; leurs changements restent dans leur navigateur et ne modifient pas le paquet.',
+    'sc.download': 'Télécharger le paquet SCORM', 'sc.building': 'Préparation du paquet…', 'sc.done': 'Paquet SCORM téléchargé : {file}',
+    'sc.error': 'Export SCORM impossible : {msg}', 'sc.errMissing': 'Fichier introuvable : {path}', 'sc.errPage': 'Page de l’outil inattendue (index.html).'
+  });
+  PG.i18n.add('en', {
+    'a.scorm': 'Export as SCORM (Moodle, LMS)…',
+    'sc.title': 'Export as a SCORM package', 'sc.intro': 'A .zip file to upload to Moodle (“SCORM package” activity) or another learning platform. It holds the tool and this grid: students open it inside the platform, with no connection to this site.',
+    'sc.stats': '{p} perspectives, {c} cells', 'sc.current': 'The grid as it is shown now, with your changes and whatever you pasted or imported.',
+    'sc.name': 'Activity title', 'sc.version': 'Version', 'sc.v12': 'SCORM 1.2 (recommended, Moodle)', 'sc.v2004': 'SCORM 2004 4th edition',
+    'sc.completion': 'Activity completed when the student…', 'sc.doneCompare': '…has compared two perspectives', 'sc.doneOpen': '…has opened the grid',
+    'sc.withSel': 'Open with the {n} selected columns', 'sc.noSel': 'No column selected: the grid will open without a comparison',
+    'sc.withStage': 'Open in the current presentation mode', 'sc.noStage': 'No presentation mode active',
+    'sc.learner': 'Students can annotate and rearrange the grid; their changes stay in their browser and do not alter the package.',
+    'sc.download': 'Download the SCORM package', 'sc.building': 'Building the package…', 'sc.done': 'SCORM package downloaded: {file}',
+    'sc.error': 'SCORM export failed: {msg}', 'sc.errMissing': 'File not found: {path}', 'sc.errPage': 'Unexpected tool page (index.html).'
+  });
+  PG.i18n.add('es', {
+    'a.scorm': 'Exportar en SCORM (Moodle, LMS)…',
+    'sc.title': 'Exportar como paquete SCORM', 'sc.intro': 'Un archivo .zip para subir a Moodle (actividad «Paquete SCORM») o a otra plataforma de aprendizaje. Contiene la herramienta y esta cuadrícula: el alumnado la abre dentro de la plataforma, sin conexión a este sitio.',
+    'sc.stats': '{p} puntos de vista, {c} casillas', 'sc.current': 'La cuadrícula tal como se ve ahora, con tus cambios y lo que hayas pegado o importado.',
+    'sc.name': 'Título de la actividad', 'sc.version': 'Versión', 'sc.v12': 'SCORM 1.2 (recomendado, Moodle)', 'sc.v2004': 'SCORM 2004 4.ª edición',
+    'sc.completion': 'Actividad terminada cuando el estudiante…', 'sc.doneCompare': '…ha comparado dos puntos de vista', 'sc.doneOpen': '…ha abierto la cuadrícula',
+    'sc.withSel': 'Abrir con las {n} columnas seleccionadas', 'sc.noSel': 'Ninguna columna seleccionada: la cuadrícula se abrirá sin comparación',
+    'sc.withStage': 'Abrir en el modo de presentación actual', 'sc.noStage': 'Ningún modo de presentación activo',
+    'sc.learner': 'El alumnado puede anotar y reorganizar la cuadrícula; sus cambios se quedan en su navegador y no modifican el paquete.',
+    'sc.download': 'Descargar el paquete SCORM', 'sc.building': 'Preparando el paquete…', 'sc.done': 'Paquete SCORM descargado: {file}',
+    'sc.error': 'No se ha podido exportar en SCORM: {msg}', 'sc.errMissing': 'Archivo no encontrado: {path}', 'sc.errPage': 'Página de la herramienta inesperada (index.html).'
+  });
 })(window.PG);

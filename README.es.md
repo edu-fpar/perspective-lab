@@ -79,6 +79,7 @@ archivo en línea (`?src=`).
 | Modificar la cuadrícula | **Editar** (tecla E): doble clic en un texto, asa para reordenar (pulsación larga en el móvil, **Alt+↑/↓** con el teclado), **+** entre dos celdas, lápiz para el formulario completo. |
 | Cargar un archivo | Archivo › Abrir un archivo .md…, arrastrar un `.md` a la página o pegar Markdown (Ctrl+V): vista previa y avisos antes de reemplazar. |
 | Exportar | Archivo › Exportar en Markdown…: nueva versión (`version` +1, `based_on`, `updated`), nuevo nombre de archivo; el original nunca se sobrescribe. |
+| SCORM | Archivo › Exportar en SCORM: un `.zip` para Moodle (actividad «Paquete SCORM») u otro LMS, en SCORM 1.2 o 2004. Contiene la herramienta y la cuadrícula **tal como se ve** (modificada en modo edición, pegada desde una IA, importada…), con las columnas seleccionadas y el modo de presentación si se desea. Actividad terminada al abrirla o con la primera comparación. Los cambios del estudiante se quedan en su navegador, en un espacio propio de cada paquete. |
 | Deshacer | Ctrl+Z durante la sesión; Archivo › Historial de versiones para las versiones guardadas (copia automática antes de cada reemplazo). |
 | Compartir | Archivo › Enlace para compartir…: enlace autónomo (`#z=`, cuadrícula comprimida en la URL) o enlace a un archivo en línea (`?src=`). |
 
@@ -189,6 +190,8 @@ js/core/samples.js    ejemplos integrados (generado)
 js/app/grid.js        renderizado, comparación, navegación con teclado, columnas
 js/app/edit.js        modo edición, formularios, arrastrar y soltar celdas
 js/app/io.js          importación / vista previa, exportación con versiones, compartir, historial
+js/app/scorm.js       exportación SCORM (zip, manifiesto, paquete)
+js/app/scorm-runtime.js  diálogo con la plataforma, cargado solo dentro de un paquete SCORM
 js/app/stage.js       modos de presentación, ventana del presentador
 js/app/app.js         estado, guardado automático, barra de herramientas, ajustes, insignias
 examples/             cuadrículas de ejemplo (.md)

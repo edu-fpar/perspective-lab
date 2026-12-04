@@ -270,6 +270,7 @@
     if (!r0) { st.src = null; drawLinks(); return; }
     var title = F.cellTitle(doc, srcP.cells.filter(function (c) { return c.key === key; })[0]);
     grid.classList.add('is-comparing');
+    if (window.PG_HOST) window.PG_HOST.compared();   // SCORM package: completion
     var parts = [];
     g.forEach(function (p) {
       var col = grid.querySelector('.pg-col[data-pid="' + cssEsc(p.id) + '"]');

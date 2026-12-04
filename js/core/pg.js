@@ -35,19 +35,24 @@
     }
   };
 
-  /** localStorage access that never throws (private browsing, file://, quota). */
+  /** localStorage access that never throws (private browsing, file://, quota).
+   *  In a SCORM package (window.PG_EMBED), the grid, its versions and the edit mode get their own space:
+   *  a platform serves every package from the same origin, and one grid must not open in another. */
+  var EMB = global.PG_EMBED && global.PG_EMBED.id ? 'pg.' + global.PG_EMBED.id + '.' : null;
+  var SHARED = { theme: 1, lang: 1, prefs: 1 };
+  function k(key) { return EMB && !SHARED[key] ? EMB + key : 'pg.' + key; }
   PG.store = {
     get: function (key, fallback) {
       try {
-        var v = global.localStorage.getItem('pg.' + key);
+        var v = global.localStorage.getItem(k(key));
         return v == null ? fallback : JSON.parse(v);
       } catch (e) { return fallback; }
     },
     set: function (key, value) {
-      try { global.localStorage.setItem('pg.' + key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      try { global.localStorage.setItem(k(key), JSON.stringify(value)); return true; } catch (e) { return false; }
     },
     remove: function (key) {
-      try { global.localStorage.removeItem('pg.' + key); } catch (e) { /* ignore */ }
+      try { global.localStorage.removeItem(k(key)); } catch (e) { /* ignore */ }
     }
   };
 

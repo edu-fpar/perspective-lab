@@ -73,6 +73,7 @@ directly from disk (`file://`), everything works except loading an online file (
 | Edit the grid | **Edit** (E key): double-click a text, handle to reorder (long press on mobile, **Alt+↑/↓** on the keyboard), **+** between two cells, pencil for the full form. |
 | Load a file | File › Open, drop a `.md` on the page, or paste Markdown (Ctrl+V): preview + warnings before replacing. |
 | Export | File › Export: new version (`version` +1, `based_on`, `updated`), new file name, the original is never overwritten. |
+| SCORM | File › Export as SCORM: a `.zip` for Moodle (“SCORM package” activity) or another LMS, in SCORM 1.2 or 2004. It holds the tool and the grid **as it is shown** (edited in Edit mode, pasted from an AI, imported…), optionally with the selected columns and the presentation mode. Completed on opening or on the first comparison. Students’ changes stay in their browser, in a space of its own for each package. |
 | Go back | Ctrl+Z in the session; File › Version history for saved versions (automatic backup before each replacement). |
 | Share | File › Share link: self-contained link (`#z=`, grid compressed in the URL) or link to an online file (`?src=`). |
 
@@ -179,6 +180,8 @@ js/core/samples.js    built-in examples (generated)
 js/app/grid.js        rendering, comparison, keyboard navigation, columns
 js/app/edit.js        edit mode, forms, cell drag and drop
 js/app/io.js          import / preview, versioned export, sharing, history
+js/app/scorm.js       SCORM export (zip, manifest, package)
+js/app/scorm-runtime.js  dialogue with the platform, loaded only inside a SCORM package
 js/app/stage.js       presentation modes, presenter window
 js/app/app.js         state, autosave, toolbar, settings, badges
 examples/             example grids (.md)

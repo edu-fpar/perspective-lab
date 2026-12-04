@@ -314,6 +314,7 @@
     $('act-url').addEventListener('click', function () { PG.io.openImport({ tab: 'url' }); });
     $('act-source').addEventListener('click', function () { PG.io.openImport({ tab: 'paste', text: state.md, title: T('a.source'), source: true }); });
     $('act-export').addEventListener('click', PG.io.exportDialog);
+    $('act-scorm').addEventListener('click', function () { PG.scorm.dialog(); });
     $('act-share').addEventListener('click', PG.io.shareDialog);
     $('act-snapshot').addEventListener('click', PG.io.snapshot);
     $('act-doc').addEventListener('click', PG.edit.editDoc);
@@ -393,6 +394,23 @@
     state.editing = !!PG.store.get('editing', false) && window.innerWidth >= 768;
 
     var draft = PG.store.get('draft', null);
+    var EMBED = window.PG_EMBED;
+    if (EMBED && EMBED.md) {   // SCORM package: this grid only (or the learner's own changes to it)
+      document.body.classList.add('pg-embed');
+      ['examples-menu', 'act-import', 'act-paste', 'act-url', 'link-ai', 'act-share', 'act-scorm'].forEach(function (id) {
+        var el = $(id); if (!el) return;
+        el.parentNode.hidden = true;   // the <li>, or the whole Examples dropdown
+      });
+      var fileMenu = $('act-export').closest('.dropdown-menu');
+      fileMenu.querySelectorAll('.dropdown-header, .dropdown-divider').forEach(function (x, i) { if (i < 2) x.parentNode.hidden = true; });
+      load(draft || EMBED.md, { cols: EMBED.cols || [], compact: !!EMBED.compact, persist: !!draft });
+      if (!draft) PG.store.set('draft', state.md);
+      savedStatus('saved');
+      undoStack = [];
+      PG.stage.fromParams(new URLSearchParams(EMBED.stage || ''));
+      updateToolbar();
+      return;
+    }
     PG.io.fromUrl().then(function (res) {
       if (res && res.md) {
         if (draft && draft !== res.md) { state.md = draft; PG.io.backup(res.label || T('h.beforeLink')); }

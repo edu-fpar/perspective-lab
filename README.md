@@ -73,6 +73,7 @@ ligne (`?src=`).
 | Modifier la grille | **Éditer** (touche E) : double-clic sur un texte, poignée pour réordonner (appui long sur mobile, **Alt+↑/↓** au clavier), **+** entre deux cellules, crayon pour le formulaire complet. |
 | Charger un fichier | Fichier › Ouvrir, glisser un `.md` sur la page, ou coller du Markdown (Ctrl+V) : aperçu + avertissements avant remplacement. |
 | Exporter | Fichier › Exporter : nouvelle version (`version` +1, `based_on`, `updated`), nouveau nom de fichier, l’original n’est jamais écrasé. |
+| SCORM | Fichier › Exporter en SCORM : un `.zip` pour Moodle (activité « Paquetage SCORM ») ou un autre LMS, en SCORM 1.2 ou 2004. Il embarque l’outil et la grille **telle qu’elle est affichée** (modifiée en mode Éditer, collée depuis une IA, importée…), avec si on veut les colonnes sélectionnées et le mode de présentation. Activité terminée à l’ouverture ou à la première comparaison. Les changements de l’étudiant restent dans son navigateur, dans un espace propre à chaque paquet. |
 | Revenir en arrière | Ctrl+Z dans la session ; Fichier › Historique pour les versions enregistrées (sauvegarde automatique avant chaque remplacement). |
 | Partager | Fichier › Lien de partage : lien autonome (`#z=`, grille compressée dans l’URL) ou lien vers un fichier en ligne (`?src=`). |
 
@@ -175,6 +176,8 @@ js/core/samples.js    exemples intégrés (généré)
 js/app/grid.js        rendu, comparaison, navigation clavier, colonnes
 js/app/edit.js        mode édition, formulaires, glisser-déposer des cellules
 js/app/io.js          import / aperçu, export versionné, partage, historique
+js/app/scorm.js       export SCORM (zip, manifeste, paquet)
+js/app/scorm-runtime.js  dialogue avec la plateforme, chargé seulement dans un paquet SCORM
 js/app/stage.js       modes de présentation, fenêtre présentateur
 js/app/app.js         état, sauvegarde auto, barre d’outils, réglages, badges
 examples/             grilles d’exemple (.md)
